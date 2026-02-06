@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>OnlineShop</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/cart">Cart</a>
+        <a href="/login">Login</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Products</h1>
+
+    <div class="products">
+        {% for p in products %}
+        <div class="card">
+            <h3>{{ p.name }}</h3>
+            <p>Price: ₹{{ p.price }}</p>
+            <a class="btn" href="/add-to-cart/{{ p.id }}">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Online Shopping System
+</div>
+
+</body>
+</html>

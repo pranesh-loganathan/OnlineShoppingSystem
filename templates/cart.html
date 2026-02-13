@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Your Cart</h2>
+    <a href="/">Home</a>
+</div>
+
+<div class="container">
+    {% if items %}
+        {% for i in items %}
+        <div class="cart-item">
+            <span>Product ID: {{ i.product_id }}</span>
+            <a class="btn btn-danger" href="/remove/{{ i.id }}">Remove</a>
+        </div>
+        {% endfor %}
+
+        <a class="btn btn-success" href="/checkout">Checkout</a>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Clone') {
             steps {
-                git 'https://github.com/pranesh-loganathan/OnlineShoppingSystem.git'
+                git branch: 'main', url: 'https://github.com/pranesh-loganathan/OnlineShoppingSystem.git'
             }
         }
 
